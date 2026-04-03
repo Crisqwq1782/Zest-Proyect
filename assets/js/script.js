@@ -1,12 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. SELECTORES DEL DOM
+    // 1. Dom selectors
     const recipeGrid = document.querySelector(".recipe-grid");
     const searchForm = document.querySelector("form");
     const searchInput = document.querySelector(".zest-input");
     const contenedorCortes = document.getElementById('contenedor-cartas');
     const plantillaCorte = document.getElementById('molde-corte')?.content;
 
-    // 2. DATA DE CORTES BÁSICOS (Estatica)
+    // 2. Objetos
     const cortesBasicos = [
         {
             nombre: "Batonnet", description: "Large sticks of 6cm x 6mm. Base for other cuts like Julienne or Brunoise.", image: "https://images.unsplash.com/photo-1578653690589-479421a762b5?q=80&w=1137&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", difficulty: "Easy",color: "text-success"
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
     ];
 
-    // 3. RENDERIZAR CORTES (USANDO PLANTILLA)
+    // 3. Renderizar usando plantilla
     function renderCortes() {
         if (!contenedorCortes || !plantillaCorte) return;
 
@@ -54,28 +54,44 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 4. RENDERIZAR RECETAS DE LA API
-    function renderRecipes(meals) {
-        if (!recipeGrid) return;
-        
-        recipeGrid.innerHTML = ""; 
-        let htmlContent = "";
+    // 4. Insert recipes into the DOM
+  function renderRecipes(meals) {
+    if (!recipeGrid) return;
+    
+    recipeGrid.innerHTML = ""; 
+    let htmlContent = "";
 
-        meals.forEach(meal => {
-            const recipeLink = meal.strSource || meal.strYoutube || "#";
-            htmlContent += `
-                <a href="${recipeLink}" target="_blank" class="recipe-item">
-                    <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
-                    <div class="recipe-overlay">
-                        <span>${meal.strMeal}</span>
+    meals.forEach(meal => {
+        const videoLink = meal.strYoutube;
+        const webLink = meal.strSource || "#";
+
+        htmlContent += `
+            <div class="col-xl-3 col-md-4 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm recipe-card">
+                    <img src="${meal.strMealThumb}" class="card-img-top" alt="${meal.strMeal}">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title text-center mb-3">${meal.strMeal}</h5>
+                        
+                        <div class="mt-auto d-flex justify-content-center gap-2">
+                            <a href="${webLink}" target="_blank" class="btn btn-success btn-sm flex-fill">
+                                <i class="fa-solid fa-globe" style="color: rgb(255, 255, 255);"></i> Web
+                            </a>
+                            
+                            ${videoLink ? `
+                                <a href="${videoLink}" target="_blank" class="btn btn-danger btn-sm flex-fill">
+                                    <i class="fa-brands fa-youtube me-1"></i> Video
+                                </a>
+                            ` : ''}
+                        </div>
                     </div>
-                </a>
-            `;
-        });
-        recipeGrid.innerHTML = htmlContent;
-    }
+                </div>
+            </div>
+        `;
+    });
+    recipeGrid.innerHTML = htmlContent;
+}
 
-    // 5. OBTENER RECETAS (API CALL)
+    // 5. Call API recipes
     async function getRecipes(search = "") {
         if (!recipeGrid) return;
 
@@ -104,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 6. EVENT LISTENERS
+    // 6. Event Listener
     if (searchForm) {
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault(); 
@@ -115,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 7. INICIALIZACIÓN
-    renderCortes(); // Carga tus cartas de técnicas
-    getRecipes("");  // Carga una receta aleatoria al inicio
+    // 7. Startup
+    renderCortes(); // Load techs
+    getRecipes("");  // Load random recipe at homepage
 });

@@ -9,6 +9,7 @@
     --zest-dark: #BDD2B6;
     --zest-bg: #F8EDE3;
     --zest-gray: #f4f4f4;
+    --zest-orange: #d6fd81; 
 }
 
 body {
@@ -26,22 +27,48 @@ body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-
 }
 
-.card-img-top {
-    height: 300px; 
+/* --- Cards --- */
+
+
+.recipe-card-modern {
+    transition: transform 0.3s ease;
+    border: none;
+    background-color: #ffffff; 
+    border-radius: 15px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+
+.recipe-card-modern .card-img-top {
+    height: 200px;
+    width: 100%;
     object-fit: cover; 
-    border-top-left-radius: calc(0.25rem - 1px); 
-    border-top-right-radius: calc(0.25rem - 1px);
+    padding: 0; 
 }
 
-/* --- SIDEBAR (PC) --- */
+.btn-sm {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+/* --- SIDEBAR (CON TUS COLORES) --- */
 .sidebar-menu { display: none; }
+
 .sidebar-link {
     text-decoration: none; 
     color: #ffffff;       
-    display: flex;        
+    display: flex;         
     align-items: center;
     padding: 12px 20px;   
     border-radius: 8px;    
@@ -67,7 +94,7 @@ body {
 /* --- SEARCHBAR --- */
 .search-section {
     grid-area: search;
-    padding: 30px 20px;
+    padding: 30 swpx 20px;
     background: var(--zest-bg);
     min-height: 150px; 
     display: flex;
@@ -75,62 +102,23 @@ body {
     justify-content: center;
 }
 
-.search-label { font-weight: 700; margin-bottom: 10px; color: var(--zest-dark); }
+.search-label { font-weight: 700; margin-bottom: 10px; color: var(--zest-darkGreen); }
 .zest-input { border-radius: 10px; border: 2px solid var(--zest-gray); }
-.btn-zest { background: var(--zest-orange); color: white; border-radius: 10px; font-weight: 700; padding: 0 20px; }
-.btn-zest:hover { background: var(--zest-dark); color: white; }
+.btn-zest { background: var(--zest-dark); color: white; border-radius: 10px; font-weight: 700; padding: 0 20px; }
+.btn-zest:hover { background: var(--zest-darkGreen); color: white; }
 
-/* --- RECIPE GALLERY --- */
+/* --- MAIN CONTENT --- */
 .main-content { 
     grid-area: main; 
     padding: 20px; 
-    min-height: 60vh; 
+    min-height: 0vh; 
 }
 
-.recipe-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 280px); 
-    gap: 25px;
-    justify-content: center; 
-    padding: 20px;
-}
-
-.recipe-item {
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    aspect-ratio: 1/1;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-    transition: transform 0.3s ease;
-}
-
-.recipe-item img { width: 100%; height: 100%; object-fit: cover; }
-
-.recipe-overlay {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 40%;
-    background: linear-gradient(transparent, rgba(0,0,0,0.8));
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 20px;
-    color: white;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 0.8rem;
-    text-align: center;
-}
-
-.recipe-item:hover { transform: scale(1.03); }
-
-/* --- RESPONSIVE DESKTOP --- */
+/* --- RESPONSIVE DESKTOP (TUS COLORES INTOCABLES) --- */
 @media (min-width: 992px) {
     body {
         grid-template-columns: 280px 1fr;
-        grid-template-rows: 70px 150px 1fr;
+        grid-template-rows: 70px auto 1fr; /* Cambiado a auto para que no fuerce altura */
         grid-template-areas: 
             "sidebar nav" 
             "sidebar search" 
@@ -141,7 +129,7 @@ body {
         grid-area: sidebar;
         display: flex;
         flex-direction: column;
-        background: var(--zest-dark);
+        background: var(--zest-dark); /* TU VERDE */
         color: white;
         height: 100vh;
         position: sticky;
@@ -153,19 +141,12 @@ body {
     .logo-zest span { color: var(--zest-orange); }
 
     .sidebar-list { list-style: none; padding: 0; }
-    .category-item {
-        padding: 15px 30px;
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        cursor: pointer;
-        transition: 0.3s;
-        font-weight: 600;
-        color: #888;
+    
+    /* Efecto hover suave sin cambiar tu color base */
+    .sidebar-link:hover { 
+        background: rgba(255, 255, 255, 0.2); 
+        color: white;
     }
-
-    .category-item:hover { color: white; background: rgba(255,107,53, 0.2); }
-    .category-item i { color: var(--zest-orange); width: 20px; }
 
     .sidebar-footer { margin-top: auto; display: flex; justify-content: center; gap: 20px; font-size: 1.5rem; }
     .sidebar-footer a { color: white; }
@@ -174,28 +155,3 @@ body {
 }
 
 .mobile-footer { grid-area: footer; text-align: center; padding: 20px; background: white; font-size: 0.8rem; }
-
-/* center */
-.no-results-container {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.no-results-icon {
-    font-size: 3rem;
-    color: #ff6b35;
-    margin-bottom: 20px;
-}
-
-.no-results-text {
-    font-weight: 600;
-    color: #333;
-    font-size: 1.1rem;
-    max-width: 400px;
-    line-height: 1.5;
-}
